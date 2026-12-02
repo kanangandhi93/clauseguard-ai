@@ -295,30 +295,40 @@ async function auditWithGemini(targetUrl, planTier, auditedUrls, aggregatedConte
     `Audited URLs: ${JSON.stringify(auditedUrls)}\n\n` +
     `<scraped_website_content>\n${aggregatedContext}\n</scraped_website_content>`;
 
-  const res = await fetchWithTimeout(
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
-    {
-      method: "POST",
-      headers: {
-        "x-goog-api-key": geminiKey,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: systemInstruction }] },
-        contents: [{ parts: [{ text: userPrompt }] }],
-        generationConfig: {
-          responseMimeType: "application/json",
-          temperature: 0.1,
-          responseSchema: RESPONSE_SCHEMA
-        }
-      })
-    },
-    35000
-  );
+  const payload = JSON.stringify({
+    system_instruction: { parts: [{ text: systemInstruction }] },
+    contents: [{ parts: [{ text: userPrompt }] }],
+    generationConfig: {
+      responseMimeType: "application/json",
+      temperature: 0.1,
+      responseSchema: RESPONSE_SCHEMA
+    }
+  });
 
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`Gemini API error (${res.status}): ${errText.slice(0, 200)}`);
+  const models = ["gemini-3.5-flash-lite", "gemini-flash-latest"];
+  let res = null;
+  let lastErr = "";
+
+  for (const model of models) {
+    res = await fetchWithTimeout(
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+      {
+        method: "POST",
+        headers: {
+          "x-goog-api-key": geminiKey,
+          "Content-Type": "application/json"
+        },
+        body: payload
+      },
+      25000
+    );
+    if (res.ok) break;
+    lastErr = await res.text();
+    if (res.status !== 503 && res.status !== 429) break;
+  }
+
+  if (!res || !res.ok) {
+    throw new Error(`Gemini API error (${res ? res.status : 500}): ${lastErr.slice(0, 200)}`);
   }
 
   const geminiJson = await res.json();

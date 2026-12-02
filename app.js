@@ -354,7 +354,12 @@ auditForm.addEventListener("submit", async (e) => {
       });
 
       if (!response.ok) {
-        throw new Error(`Cloud pipeline returned HTTP ${response.status}`);
+        let errDetail = `Cloud pipeline returned HTTP ${response.status}`;
+        try {
+          const errJson = await response.json();
+          if (errJson && errJson.error) errDetail = errJson.error;
+        } catch {}
+        throw new Error(errDetail);
       }
 
       data = await response.json();
