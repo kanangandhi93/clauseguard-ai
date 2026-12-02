@@ -494,7 +494,7 @@ function renderReport(data) {
         ? "0 Days (No Refund)"
         : `${refund.refund_window_days} Days`
       : refund.is_refundable
-      ? "Not Specified (Check Terms)"
+      ? "Case-by-Case / No Fixed Days"
       : "No Refunds Offered";
   document.getElementById("lockinPeriodText").textContent = refund.lockin_period || "Not specified";
   document.getElementById("refundQuoteText").textContent = refund.evidence_quote || "No quote extracted.";
