@@ -49,6 +49,18 @@ Paste any website URL (homepage, pricing page, or legal terms) into ClauseGuard 
 
 ---
 
+## Why ClauseGuard AI vs. Generic AI Chatbots (ChatGPT / Gemini)?
+
+| Capability | Generic AI Chatbot | ClauseGuard AI |
+| :--- | :--- | :--- |
+| **Hidden Page Discovery** | You must manually hunt down and copy-paste `/terms`, `/refund`, `/cancel`, and `/pricing` pages. | Automatically discovers and prioritizes up to 4 legal & pricing pages from a single URL via **Olostep Maps** + link scoring. |
+| **Live JS-Rendered Data** | Often relies on stale training memory or fails to render modern React/Next.js pricing pages. | Scrapes live, JS-rendered Markdown via **Olostep Scrapes** and grounds every finding in verbatim `evidence_quote` proof. |
+| **Consistent Risk Scoring** | Returns long, unstructured paragraphs that vary with every prompt. | Enforces a strict **JSON `responseSchema`** with a deterministic **0–100 Dark-Pattern Score** (`SAFE`, `CAUTION`, `HIGH_TRAP`). |
+| **Prompt-Injection Defense** | Vulnerable to hidden instructions embedded inside scraped web pages. | Isolates untrusted page text inside `<scraped_website_content>` tags with adversarial system directives. |
+| **Actionable Escape Hatch** | Stops at summarizing the problem. | Extracts the direct cancellation URL & support email and generates a **1-click copyable / `mailto:`-ready cancellation notice**. |
+
+---
+
 ## AI Tools, Models & APIs Used
 
 - **n8n Cloud** — Serverless webhook orchestration & 8-stage workflow pipeline (`n8n-workflow.json`)
