@@ -1,5 +1,7 @@
 # ClauseGuard AI — Dark-Pattern & Subscription Assassin
 
+![ClauseGuard AI Banner](./assets/banner.jpg)
+
 ClauseGuard AI is an adversarial subscription assassin that uncovers dark patterns, hidden auto-renewals, and cancellation traps using n8n, Olostep, and Gemini 2.5 Flash.
 
 > **Live Demo:** https://kanangandhi93.github.io/clauseguard-ai/  
@@ -22,6 +24,8 @@ Paste any website URL (homepage, pricing page, or legal terms) into ClauseGuard 
 ---
 
 ## System Architecture
+
+![ClauseGuard AI Technical Architecture](./assets/architecture.jpg)
 
 ```text
 +-----------------------------------------------------------------------------------+
