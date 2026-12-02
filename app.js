@@ -511,7 +511,12 @@ function renderReport(data) {
       ? "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30"
       : "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30";
 
-  document.getElementById("noticePeriodText").textContent = cancel.notice_period_required || "Not specified";
+  const rawNotice = (cancel.notice_period_required || "").trim();
+  document.getElementById("noticePeriodText").textContent = !rawNotice
+    ? "Not specified"
+    : /^none$/i.test(rawNotice)
+    ? "None (Cancel Anytime)"
+    : rawNotice;
   const stepsList = document.getElementById("cancelStepsList");
   stepsList.innerHTML = "";
   const steps = Array.isArray(cancel.steps_to_cancel) ? cancel.steps_to_cancel : [];
