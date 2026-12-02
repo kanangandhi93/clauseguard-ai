@@ -2,6 +2,7 @@
 
 ClauseGuard AI is an adversarial subscription assassin that uncovers dark patterns, hidden auto-renewals, and cancellation traps using n8n, Olostep, and Gemini 2.5 Flash.
 
+> **Live Demo:** https://kanangandhi93.github.io/clauseguard-ai/  
 > Built for **Homingo Hack Days 2026** (Theme: *"Build AI that real people use"*) with a **Zero-Local-Footprint** cloud architecture.
 
 ---
@@ -63,9 +64,9 @@ Paste any website URL (homepage, pricing page, or legal terms) into ClauseGuard 
 
 ## AI Tools, Models & APIs Used
 
-- **n8n Cloud** — Serverless webhook orchestration & 8-stage workflow pipeline (`n8n-workflow.json`)
+- **Cloudflare Workers (`worker.js`) & n8n Cloud (`n8n-workflow.json`)** — Serverless cloud orchestration & webhook pipeline
 - **Olostep API (`/v1/maps` & `/v1/scrapes`)** — Automated legal/pricing URL discovery and JS-rendered Markdown extraction
-- **Google Gemini 2.5 Flash API** — Low-latency adversarial legal clause auditing with strict `responseSchema` JSON enforcement
+- **Google Gemini Flash API (`gemini-3.5-flash-lite` with `gemini-3.6-flash` / `gemini-3.8-flash` / `gemini-flash-lite-latest` fallback)** — Low-latency adversarial legal clause auditing with strict `responseSchema` JSON enforcement
 - **Tailwind CSS (CDN) & Lucide Icons (CDN)** — Zero-build responsive dark-mode UI
 - **GitHub Pages** — Static frontend hosting (also works directly via `file://` or Render Static Sites)
 

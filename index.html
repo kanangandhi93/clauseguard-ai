@@ -249,14 +249,24 @@
             </div>
           </div>
         </div>
-        <button
-          id="newAuditBtn"
-          type="button"
-          class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-100 flex items-center gap-2 transition cursor-pointer"
-        >
-          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-emerald-400"></i>
-          Scan Another Site
-        </button>
+        <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+          <button
+            type="button"
+            onclick="window.print()"
+            class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-100 flex items-center gap-2 transition cursor-pointer"
+          >
+            <i data-lucide="printer" class="w-3.5 h-3.5 text-cyan-400"></i>
+            Save / Print PDF
+          </button>
+          <button
+            id="newAuditBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-100 flex items-center gap-2 transition cursor-pointer"
+          >
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-emerald-400"></i>
+            Scan Another Site
+          </button>
+        </div>
       </div>
 
       <!-- Score Gauge + Key Takeaways -->
@@ -469,6 +479,73 @@
             <span>Open in Email App</span>
           </a>
         </div>
+      </div>
+    </section>
+    <!-- Frequently Asked Questions -->
+    <section class="rounded-3xl border border-white/10 bg-slate-900/60 p-6 sm:p-8 space-y-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center">
+          <i data-lucide="help-circle" class="w-4 h-4 text-emerald-400"></i>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold text-white">Frequently Asked Questions</h2>
+          <p class="text-xs text-slate-400">Quick answers about scores, privacy, and how ClauseGuard works</p>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <details class="group rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3.5">
+          <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-semibold text-slate-100">
+            <span>What do the 0–100 Trap Risk Scores mean?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <strong>0–30 (SAFE):</strong> Clear pricing, fair terms, and easy self-serve cancellation.
+            <strong>31–65 (CAUTION):</strong> Auto-renewal or non-refundable rules to watch out for.
+            <strong>66–100 (HIGH_TRAP):</strong> Early termination fees, forced phone/chat cancellation, or hidden renewal hikes.
+          </p>
+        </details>
+
+        <details class="group rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3.5">
+          <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-semibold text-slate-100">
+            <span>What do "None (Cancel Anytime)" and "No Refunds Offered" mean?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <strong>None (Cancel Anytime)</strong> means you do not need to give advance notice (like 30 days prior) before cancelling.
+            <strong>No Refunds Offered</strong> means once a billing cycle is charged, fees are non-refundable unless required by local law.
+          </p>
+        </details>
+
+        <details class="group rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3.5">
+          <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-semibold text-slate-100">
+            <span>Does ClauseGuard store my data or send emails automatically?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            No. ClauseGuard is 100% stateless with zero database storage and never asks for your passwords. It drafts the cancellation email for you to review, copy, or send via your own email app.
+          </p>
+        </details>
+
+        <details class="group rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3.5">
+          <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-semibold text-slate-100">
+            <span>How is this different from asking ChatGPT or Gemini directly?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Generic chatbots only see what you manually find and paste. ClauseGuard automatically discovers hidden legal/pricing pages, scrapes live JS-rendered content with verbatim quotes, defends against prompt injection, and builds a 1-click Escape Hatch cancellation kit.
+          </p>
+        </details>
+
+        <details class="group rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3.5">
+          <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-semibold text-slate-100">
+            <span>Why might a website fail to scan?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Some sites block automated scrapers or require login, and free-tier AI models occasionally hit temporary traffic spikes. Try pasting the direct <code>/terms</code> or <code>/pricing</code> link, or toggle <strong>Demo Mock Mode</strong> to preview the full report format.
+          </p>
+        </details>
       </div>
     </section>
   </main>
