@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClauseGuard AI — Dark-Pattern & Subscription Assassin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            slate: {
+              950: '#070b14'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.7; }
+    }
+    .gauge-ring {
+      transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.4s ease;
+    }
+    .step-active {
+      animation: pulse-ring 1.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+  <!-- Top Navigation / Status Bar -->
+  <header class="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <i data-lucide="shield-alert" class="w-5 h-5 text-slate-950"></i>
+        </div>
+        <div>
+          <span class="font-bold tracking-tight text-lg text-white">ClauseGuard <span class="text-emerald-400">AI</span></span>
+          <span class="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Subscription Assassin</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs sm:text-sm bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg hover:border-slate-700 transition">
+          <input id="demoModeToggle" type="checkbox" class="sr-only peer" />
+          <span class="w-8 h-4 bg-slate-700 rounded-full relative peer-checked:bg-amber-500/80 transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-3 after:h-3 after:bg-white after:rounded-full after:transition-transform peer-checked:after:translate-x-4"></span>
+          <span id="demoModeLabel" class="text-slate-300 font-medium">Demo Mock Mode</span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+    <!-- Hero Section & Input Bar -->
+    <section class="relative rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/90 to-slate-900/40 p-6 sm:p-10 shadow-2xl overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative max-w-3xl mx-auto text-center space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-medium">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Zero-Local-Footprint Cloud Audit • Olostep + Gemini 2.5 Flash</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+          Expose Hidden <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 via-amber-300 to-emerald-400">Subscription Traps</span> Before You Pay
+        </h1>
+        <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto">
+          Paste any SaaS, OTT, or app URL. ClauseGuard automatically discovers hidden Terms, Refund, and Cancellation pages, scores dark patterns from 0–100, and drafts your one-click Escape Hatch email.
+        </p>
+      </div>
+
+      <!-- Audit Form -->
+      <form id="auditForm" class="relative max-w-4xl mx-auto mt-8 space-y-4" novalidate>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-6 relative">
+            <i data-lucide="globe" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              id="targetUrlInput"
+              type="url"
+              required
+              placeholder="https://example.com/pricing"
+              class="w-full pl-10 pr-4 py-3.5 rounded-xl bg-slate-950/90 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/60 focus:border-emerald-500 text-sm sm:text-base transition"
+            />
+          </div>
+          <div class="md:col-span-3 relative">
+            <i data-lucide="tag" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              id="planTierInput"
+              type="text"
+              maxlength="50"
+              placeholder="Plan tier (optional, e.g. Pro Monthly)"
+              class="w-full pl-10 pr-4 py-3.5 rounded-xl bg-slate-950/90 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/60 focus:border-emerald-500 text-sm transition"
+            />
+          </div>
+          <div class="md:col-span-3">
+            <button
+              id="submitBtn"
+              type="submit"
+              class="w-full h-full min-h-[50px] px-5 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:bg-emerald-600 text-slate-950 font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              <i data-lucide="radar" class="w-4 h-4"></i>
+              <span>Audit Subscription Traps</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Error Banner -->
+        <div id="errorBanner" class="hidden rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200 flex items-start gap-2.5">
+          <i data-lucide="alert-circle" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i>
+          <span id="errorText"></span>
+        </div>
+
+        <!-- Quick Demo Preset Chips -->
+        <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
+          <span class="text-xs text-slate-400 mr-1">Quick Demo Presets:</span>
+          <button
+            type="button"
+            data-preset-url="https://linear.app/pricing"
+            data-preset-tier="Standard / Plus"
+            class="preset-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500/50 text-xs text-slate-200 transition cursor-pointer"
+          >
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Transparent SaaS (Linear)
+          </button>
+          <button
+            type="button"
+            data-preset-url="https://www.adobe.com/legal/subscription-terms.html"
+            data-preset-tier="Creative Cloud Annual"
+            class="preset-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700 hover:border-rose-500/50 text-xs text-slate-200 transition cursor-pointer"
+          >
+            <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+            High-Friction SaaS (Adobe)
+          </button>
+          <button
+            type="button"
+            data-preset-url="https://www.linkedin.com/legal/subscription-terms"
+            data-preset-tier="Premium Career Monthly"
+            class="preset-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700 hover:border-amber-500/50 text-xs text-slate-200 transition cursor-pointer"
+          >
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            Consumer Subscription (LinkedIn)
+          </button>
+        </div>
+      </form>
+
+      <!-- Demo Mode Notice -->
+      <div id="mockNoticeBanner" class="hidden max-w-4xl mx-auto mt-5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-200 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="flask-conical" class="w-4 h-4 text-amber-400 shrink-0"></i>
+          <span><strong>Demo Mock Mode Active:</strong> Returning realistic simulated audits. Configure <code class="px-1 py-0.5 rounded bg-slate-900 text-amber-300">N8N_WEBHOOK_URL</code> in <code class="px-1 py-0.5 rounded bg-slate-900 text-amber-300">app.js</code> for live cloud audits.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progressive Loading Stepper -->
+    <section id="loadingSection" class="hidden rounded-2xl border border-slate-800 bg-slate-900/70 p-6 sm:p-8 shadow-xl">
+      <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center">
+            <i data-lucide="loader-2" class="w-4 h-4 text-cyan-400 animate-spin"></i>
+          </div>
+          <div>
+            <h2 class="font-semibold text-white">Running Cloud Dark-Pattern Audit</h2>
+            <p class="text-xs text-slate-400">45s safety timeout active • Zero local compute</p>
+          </div>
+        </div>
+        <span id="elapsedTimer" class="text-xs font-mono text-slate-400 bg-slate-950 px-2.5 py-1 rounded-md border border-slate-800">0.0s</span>
+      </div>
+
+      <div class="space-y-4">
+        <div id="step1" class="flex items-center gap-3.5 p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 transition">
+          <div class="step-icon w-7 h-7 rounded-full flex items-center justify-center bg-slate-800 text-slate-400 shrink-0">
+            <span class="text-xs font-bold">1</span>
+          </div>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-slate-200">Discovering hidden legal, terms &amp; pricing pages via Olostep Maps...</p>
+            <p class="text-xs text-slate-500">Scanning domain for /terms, /refund, /cancel, and /pricing paths</p>
+          </div>
+        </div>
+
+        <div id="step2" class="flex items-center gap-3.5 p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 opacity-50 transition">
+          <div class="step-icon w-7 h-7 rounded-full flex items-center justify-center bg-slate-800 text-slate-400 shrink-0">
+            <span class="text-xs font-bold">2</span>
+          </div>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-slate-200">Rendering &amp; extracting clean Markdown clauses via Olostep Scrapes...</p>
+            <p class="text-xs text-slate-500">Executing headless JS rendering on top 4 priority URLs</p>
+          </div>
+        </div>
+
+        <div id="step3" class="flex items-center gap-3.5 p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 opacity-50 transition">
+          <div class="step-icon w-7 h-7 rounded-full flex items-center justify-center bg-slate-800 text-slate-400 shrink-0">
+            <span class="text-xs font-bold">3</span>
+          </div>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-slate-200">Running adversarial dark-pattern audit with Gemini 2.5 Flash...</p>
+            <p class="text-xs text-slate-500">Scoring traps, extracting verbatim quotes, and drafting Escape Hatch</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audit Report Dashboard -->
+    <section id="reportSection" class="hidden space-y-6">
+      <!-- Report Header & Audited Sources -->
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 id="serviceNameHeading" class="text-2xl font-bold text-white">Service Name</h2>
+            <span id="riskHeaderBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider">SAFE</span>
+          </div>
+          <div id="auditedSourcesContainer" class="flex flex-wrap items-center gap-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+        <button
+          id="newAuditBtn"
+          type="button"
+          class="self-start md:self-auto px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition cursor-pointer"
+        >
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          Audit Another URL
+        </button>
+      </div>
+
+      <!-- Score Gauge + TL;DR Summary -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Risk Score Gauge Card -->
+        <div class="lg:col-span-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-6 flex flex-col items-center justify-center text-center">
+          <span class="text-xs uppercase tracking-widest text-slate-400 font-semibold mb-3">Dark-Pattern Risk Score</span>
+          <div class="relative w-40 h-40 flex items-center justify-center">
+            <svg class="w-40 h-40 -rotate-90" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#1e293b" stroke-width="10" />
+              <circle
+                id="scoreGaugeCircle"
+                class="gauge-ring"
+                cx="60"
+                cy="60"
+                r="50"
+                fill="none"
+                stroke="#10b981"
+                stroke-width="10"
+                stroke-linecap="round"
+                stroke-dasharray="314.16"
+                stroke-dashoffset="314.16"
+              />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="scoreValue" class="text-4xl font-extrabold text-white">0</span>
+              <span class="text-xs text-slate-400">/ 100</span>
+            </div>
+          </div>
+          <div id="riskLevelPill" class="mt-4 px-4 py-1 rounded-full text-xs font-bold tracking-wider uppercase">SAFE</div>
+          <p id="riskScoreCaption" class="mt-2 text-xs text-slate-400 max-w-xs"></p>
+        </div>
+
+        <!-- 3-Bullet TL;DR Summary Card -->
+        <div class="lg:col-span-8 rounded-2xl border border-slate-800 bg-slate-900/70 p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-4">
+              <i data-lucide="file-warning" class="w-5 h-5 text-cyan-400"></i>
+              <h3 class="text-lg font-bold text-white">Plain-English TL;DR Summary</h3>
+            </div>
+            <ul id="tldrList" class="space-y-3">
+              <!-- Populated dynamically -->
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-500">
+            <span>Audited via Gemini 2.5 Flash structured schema</span>
+            <span>0–30 Safe • 31–65 Caution • 66–100 High Trap</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Column Clause Breakdown Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Column 1: Billing & Auto-Renewal Traps -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i data-lucide="credit-card" class="w-5 h-5 text-amber-400"></i>
+                <h3 class="font-bold text-white">Billing &amp; Auto-Renewal</h3>
+              </div>
+              <span id="autoRenewBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold"></span>
+            </div>
+
+            <div class="space-y-3 text-sm">
+              <div class="bg-slate-950/70 rounded-xl p-3 border border-slate-800/80">
+                <span class="text-xs text-slate-400 block mb-1">Trial-to-Paid Trap</span>
+                <p id="trialTrapText" class="text-slate-200"></p>
+              </div>
+              <div class="bg-slate-950/70 rounded-xl p-3 border border-slate-800/80">
+                <span class="text-xs text-slate-400 block mb-1">Hidden Fees / Price Hikes</span>
+                <p id="priceHikeText" class="text-slate-200"></p>
+              </div>
+            </div>
+          </div>
+
+          <blockquote class="border-l-2 border-amber-500/70 pl-3 py-1 text-xs italic text-slate-400 bg-slate-950/40 rounded-r-lg">
+            "<span id="billingQuoteText"></span>"
+          </blockquote>
+        </div>
+
+        <!-- Column 2: Refund & Lock-in Rules -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i data-lucide="lock" class="w-5 h-5 text-rose-400"></i>
+                <h3 class="font-bold text-white">Refund &amp; Lock-in</h3>
+              </div>
+              <span id="refundableBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold"></span>
+            </div>
+
+            <div class="space-y-3 text-sm">
+              <div class="bg-slate-950/70 rounded-xl p-3 border border-slate-800/80 flex items-center justify-between">
+                <span class="text-xs text-slate-400">Refund Window</span>
+                <span id="refundWindowText" class="font-semibold text-slate-100"></span>
+              </div>
+              <div class="bg-slate-950/70 rounded-xl p-3 border border-slate-800/80">
+                <span class="text-xs text-slate-400 block mb-1">Lock-in Period</span>
+                <p id="lockinPeriodText" class="text-slate-200"></p>
+              </div>
+            </div>
+          </div>
+
+          <blockquote class="border-l-2 border-rose-500/70 pl-3 py-1 text-xs italic text-slate-400 bg-slate-950/40 rounded-r-lg">
+            "<span id="refundQuoteText"></span>"
+          </blockquote>
+        </div>
+
+        <!-- Column 3: Cancellation Friction -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 flex flex-col space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="door-open" class="w-5 h-5 text-cyan-400"></i>
+              <h3 class="font-bold text-white">Cancellation Friction</h3>
+            </div>
+            <span id="difficultyBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold"></span>
+          </div>
+
+          <div class="bg-slate-950/70 rounded-xl p-3 border border-slate-800/80 text-sm">
+            <span class="text-xs text-slate-400 block mb-1">Required Notice Period</span>
+            <p id="noticePeriodText" class="text-slate-200 font-medium"></p>
+          </div>
+
+          <div class="flex-1">
+            <span class="text-xs text-slate-400 block mb-2">Steps to Cancel</span>
+            <ol id="cancelStepsList" class="space-y-2 text-sm text-slate-200 list-decimal list-inside">
+              <!-- Populated dynamically -->
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- Escape Hatch Action Box -->
+      <div class="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/30 p-6 sm:p-8 shadow-xl space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
+              <i data-lucide="life-buoy" class="w-5 h-5 text-emerald-400"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white">Escape Hatch — Actionable Cancellation Kit</h3>
+              <p class="text-xs text-slate-400">Pre-drafted cancellation notice &amp; direct exit links</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <a
+              id="directCancelLink"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hidden px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-100 inline-flex items-center gap-1.5 transition"
+            >
+              <i data-lucide="external-link" class="w-3.5 h-3.5 text-emerald-400"></i>
+              Direct Cancellation URL
+            </a>
+            <span id="supportEmailPill" class="hidden px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 inline-flex items-center gap-1.5">
+              <i data-lucide="mail" class="w-3.5 h-3.5 text-cyan-400"></i>
+              <span id="supportEmailText"></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label for="emailSubjectInput" class="block text-xs font-medium text-slate-400 mb-1">Email Subject</label>
+            <input
+              id="emailSubjectInput"
+              type="text"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100 focus:outline-none focus:border-emerald-500"
+            />
+          </div>
+          <div>
+            <label for="emailBodyInput" class="block text-xs font-medium text-slate-400 mb-1">Cancellation Email Draft (Editable)</label>
+            <textarea
+              id="emailBodyInput"
+              rows="6"
+              class="w-full px-3.5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-200 leading-relaxed focus:outline-none focus:border-emerald-500"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button
+            id="copyEmailBtn"
+            type="button"
+            class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm inline-flex items-center gap-2 transition cursor-pointer"
+          >
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>Copy Cancellation Email</span>
+          </button>
+          <a
+            id="mailtoBtn"
+            href="#"
+            class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 font-semibold text-sm inline-flex items-center gap-2 transition"
+          >
+            <i data-lucide="send" class="w-4 h-4 text-cyan-400"></i>
+            <span>Open in Email App (mailto:)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-6 right-6 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-emerald-500 text-slate-950 font-semibold text-sm shadow-2xl"
+  >
+    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+    <span id="toastMessage">Copied!</span>
+  </div>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 border-t border-slate-900 text-center text-xs text-slate-500">
+    ClauseGuard AI • Homingo Hack Days 2026 ("Build AI that real people use") • Powered by n8n Cloud, Olostep API &amp; Google Gemini 2.5 Flash
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
