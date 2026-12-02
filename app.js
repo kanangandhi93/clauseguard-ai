@@ -489,7 +489,13 @@ function renderReport(data) {
     refundableBadge.className = "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30";
   }
   document.getElementById("refundWindowText").textContent =
-    typeof refund.refund_window_days === "number" ? `${refund.refund_window_days} Days` : "None / N/A";
+    typeof refund.refund_window_days === "number"
+      ? refund.refund_window_days === 0
+        ? "0 Days (No Refund)"
+        : `${refund.refund_window_days} Days`
+      : refund.is_refundable
+      ? "Not Specified (Check Terms)"
+      : "No Refunds Offered";
   document.getElementById("lockinPeriodText").textContent = refund.lockin_period || "Not specified";
   document.getElementById("refundQuoteText").textContent = refund.evidence_quote || "No quote extracted.";
 

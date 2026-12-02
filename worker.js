@@ -305,7 +305,12 @@ async function auditWithGemini(targetUrl, planTier, auditedUrls, aggregatedConte
     }
   });
 
-  const models = ["gemini-3.5-flash-lite", "gemini-flash-latest"];
+  const models = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.6-flash",
+    "gemini-3.8-flash",
+    "gemini-flash-lite-latest"
+  ];
   let res = null;
   let lastErr = "";
 
