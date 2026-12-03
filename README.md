@@ -12,6 +12,7 @@ ClauseGuard AI is an autonomous dark-pattern and subscription auditor that crawl
 
 - **Live Web App:** https://kanangandhi93.github.io/clauseguard-ai/
 - **Demo Video:** https://youtu.be/8vtmiZuTv-A
+- **Blog Post (Dev.to):** https://dev.to/kanan_gandhi_9fc2fd434713/building-clauseguard-ai-a-zero-local-footprint-dark-pattern-subscription-auditor-with-n8n-28mk
 - **GitHub Repository:** https://github.com/kanangandhi93/clauseguard-ai
 
 ---
